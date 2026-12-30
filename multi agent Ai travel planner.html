@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WanderWise | AI Travel Planner</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS INSIDE HTML -->
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #00c9a7;
+            --dark: #172033;
+            --light: #f6f7fc;
+            --white: #ffffff;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* NAVBAR */
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 30px;
+        }
+
+        .navlinks a {
+            font-weight: 600;
+            color: #555;
+            transition: 0.3s;
+        }
+
+        .navlinks a:hover {
+            color: var(--primary);
+        }
+
+        .navbtn {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        /* HERO */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+            padding: 80px 8%;
+            background: linear-gradient(135deg, #fff, #eeecff);
+            overflow: hidden;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 6vw, 75px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 em {
+            color: var(--primary);
+            font-style: normal;
+        }
+
+        .hero p {
+            color: var(--gray);
+            font-size: 18px;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .primary {
+            background: linear-gradient(135deg, #6c5ce7, #927bff);
+            color: white;
+            border: none;
+            padding: 16px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px #6c5ce733;
+            transition: 0.3s;
+        }
+
+        .primary:hover {
+            transform: translateY(-4px);
+        }
+
+        .textlink {
+            font-weight: 700;
+        }
+
+        .hero-art {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .main-photo {
+            width: 80%;
+            height: 380px;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 8px solid white;
+            box-shadow: var(--shadow);
+            transform: rotate(2deg);
+            z-index: 1;
+        }
+
+        .main-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating {
+            position: absolute;
+            z-index: 2;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            animation: float 4s infinite ease-in-out;
+        }
+
+        .floating small {
+            display: block;
+            color: var(--gray);
+        }
+
+        .f1 {
+            top: 40px;
+            left: 0;
+        }
+
+        .f2 {
+            right: 0;
+            top: 160px;
+            animation-delay: 1s;
+        }
+
+        .f3 {
+            bottom: 20px;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* STATS */
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            padding: 30px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats div {
+            text-align: center;
+        }
+
+        .stats b {
+            display: block;
+            font-size: 28px;
+            color: var(--primary);
+        }
+
+        .stats span {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* SECTIONS */
+
+        .section,
+        .planner-section {
+            padding: 90px 8%;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 20px;
+        }
+
+        .section-head h2,
+        .features h2 {
+            font-size: 42px;
+        }
+
+        .section-head p {
+            color: var(--gray);
+        }
+
+        h2 em {
+            color: var(--primary);
+            font-style: normal;
+        }
+
+        /* DESTINATIONS */
+
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .dest {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dest:hover {
+            transform: translateY(-8px);
+        }
+
+        .dest img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .dest-content {
+            padding: 25px;
+        }
+
+        .dest span {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .dest h3 {
+            margin: 10px 0;
+            font-size: 22px;
+        }
+
+        .dest p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .dest b {
+            color: var(--primary);
+        }
+
+        /* PLANNER */
+
+        .planner-section {
+            background: #eeecff;
+        }
+
+        .planner-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-card,
+        .result-card {
+            background: white;
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-title {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .iconbox {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            background: #eeecff;
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .form-title small {
+            color: var(--gray);
+        }
+
+        .form-card label {
+            display: block;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        input:not([type=checkbox]),
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-top: 8px;
+            background: #fbfcff;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chips label {
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .submit {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .fineprint {
+            font-size: 12px;
+            color: var(--gray);
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .result-card {
+            min-height: 400px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .empty p {
+            color: var(--gray);
+        }
+
+        .agent-mini {
+            margin-top: 25px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #eeecff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* GENERATED ITINERARY */
+
+        .itinerary h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .budget-box {
+            padding: 20px;
+            background: #eeecff;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .budget-box h2 {
+            color: var(--primary);
+            font-size: 32px;
+        }
+
+        .day {
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .day h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .day p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* FEATURES */
+
+        .features {
+            background: white;
+            text-align: center;
+        }
+
+        .features h2 {
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: left;
+        }
+
+        .feature-grid div {
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .feature-grid div:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-grid span {
+            font-size: 35px;
+        }
+
+        .feature-grid h3 {
+            margin: 15px 0;
+        }
+
+        .feature-grid p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 50px 8%;
+        }
+
+        footer .brand {
+            color: #a99aff;
+        }
+
+        footer p {
+            margin: 15px 0;
+        }
+
+        footer small {
+            color: #aab2c5;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-art {
+                min-height: 350px;
+            }
+
+            .planner-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .section,
+            .planner-section {
+                padding: 70px 6%;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .nav {
+                padding: 15px 5%;
+            }
+
+            .navlinks {
+                display: none;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .destinations {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats {
+                gap: 20px;
+            }
+
+            .stats b {
+                font-size: 22px;
+            }
+
+            .section-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .two {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                gap: 12px;
+                padding: 20px 10px;
+            }
+
+            .stats span {
+                font-size: 11px;
+            }
+
+            .form-card,
+            .result-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="nav">
+
+        <a class="brand" href="#">✦ WanderWise</a>
+
+        <div class="navlinks">
+            <a href="#explore">Explore</a>
+            <a href="#planner">AI Planner</a>
+            <a href="#features">Features</a>
+        </div>
+
+        <button class="navbtn" onclick="scrollToPlanner()">
+            Plan a Trip ↗
+        </button>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <header class="hero">
+
+        <div class="hero-copy">
+
+            <div class="eyebrow">
+                ✦ YOUR PERSONAL AI TRAVEL TEAM
+            </div>
+
+            <h1>
+                Travel more.<br>
+                <em>Plan less.</em>
+            </h1>
+
+            <p>
+                Meet your multi-agent travel assistant.
+                Discover destinations, build day-by-day itineraries
+                and keep your trip within budget — all in one place.
+            </p>
+
+            <div class="hero-actions">
+
+                <button class="primary" onclick="scrollToPlanner()">
+                    Build My Trip →
+                </button>
+
+                <a class="textlink" href="#explore">
+                    Explore Destinations ↓
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-art">
+
+            <div class="floating f1">
+                ✈️ Flight Finder
+                <small>Comparing your options</small>
+            </div>
+
+            <div class="floating f2">
+                🏨 Stay Finder
+                <small>Matching your budget</small>
+            </div>
+
+            <div class="floating f3">
+                ✨ AI Itinerary
+                <small>Optimized day by day</small>
+            </div>
+
+            <div class="main-photo">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+                    alt="Beautiful travel destination">
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+        <div>
+            <b>11</b>
+            <span>Specialized AI Agents</span>
+        </div>
+
+        <div>
+            <b>1 Plan</b>
+            <span>All Your Travel Details</span>
+        </div>
+
+        <div>
+            <b>∞</b>
+            <span>Ways to Explore</span>
+        </div>
+
+    </section>
+
+    <!-- DESTINATIONS -->
+
+    <section id="explore" class="section">
+
+        <div class="section-head">
+
+            <div>
+                <div class="eyebrow">GET INSPIRED</div>
+                <h2>Popular <em>Escapes</em></h2>
+            </div>
+
+            <p>Pick a vibe. We'll help you plan the rest.</p>
+
+        </div>
+
+        <div class="destinations">
+
+            <article class="dest" onclick="quickTrip('Bali, Indonesia')">
+
+                <img
+                    src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=700&q=80"
+                    alt="Bali">
+
+                <div class="dest-content">
+
+                    <span>🌴 BEACH & CULTURE</span>
+
+                    <h3>Bali, Indonesia</h3>
+
+                    <p>
+                        Island escapes · Temples · Tropical stays
+                    </p>
+
+                    <b>Plan This Trip ↗</b>
+
+                </div>
+
+            </article>
+
+            <article class="dest" onclick="quickTrip('Swiss Alps, Switzerland')">
+
+                <img
+                    src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=700&q=80"
+                    alt="Swiss Alps">
+
+                <div class="dest-content">
+
+                    <span>🏔️ NATURE & ADVENTURE</span>
+
+                    <h3>Swiss Alps</h3>
+
+                    <p>
+                        Mountain views · Scenic trains · Hiking
+                    </p>
+
+                    <b>Plan This Trip ↗</b>
+
+                </div>
+
+            </article>
+
+            <article class="dest" onclick="quickTrip('Istanbul, Turkey')">
+
+                <img
+                    src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=700&q=80"
+                    alt="Istanbul">
+
+                <div class="dest-content">
+
+                    <span>🏛️ CITY & HISTORY</span>
+
+                    <h3>Istanbul, Türkiye</h3>
+
+                    <p>
+                        Historic streets · Food · Culture
+                    </p>
+
+                    <b>Plan This Trip ↗</b>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- AI TRAVEL PLANNER -->
+
+    <section id="planner" class="planner-section">
+
+        <div class="section-head">
+
+            <div>
+                <div class="eyebrow">LET AI DO THE LEGWORK</div>
+                <h2>Your Trip, <em>Your Way.</em></h2>
+            </div>
+
+            <p>
+                Tell us what you're dreaming of.
+                Build your personalized travel plan.
+            </p>
+
+        </div>
+
+        <div class="planner-layout">
+
+            <!-- FORM -->
+
+            <form id="tripForm" class="form-card">
+
+                <div class="form-title">
+
+                    <span class="iconbox">✦</span>
+
+                    <div>
+                        <h3>Build Your Adventure</h3>
+                        <small>Just a few details to get started</small>
+                    </div>
+
+                </div>
+
+                <label>
+                    Where do you want to go?
+
+                    <input
+                        id="destination"
+                        required
+                        placeholder="Japan, Italy, Turkey..."
+                        value="Istanbul, Turkey">
+                </label>
+
+                <div class="two">
+
+                    <label>
+                        Departure City
+
+                        <input
+                            id="origin"
+                            placeholder="Lahore"
+                            value="Lahore">
+                    </label>
+
+                    <label>
+                        Travel Date
+
+                        <input id="date" type="date" required>
+                    </label>
+
+                </div>
+
+                <div class="two">
+
+                    <label>
+                        Trip Duration
+
+                        <select id="duration">
+
+                            <option value="3">3 Days</option>
+                            <option value="5">5 Days</option>
+                            <option value="7" selected>7 Days</option>
+                            <option value="10">10 Days</option>
+                            <option value="14">14 Days</option>
+
+                        </select>
+                    </label>
+
+                    <label>
+                        Travelers
+
+                        <select id="travelers">
+
+                            <option value="1">1</option>
+                            <option value="2" selected>2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+
+                        </select>
+                    </label>
+
+                </div>
+
+                <div class="two">
+
+                    <label>
+                        Total Budget (USD)
+
+                        <input
+                            id="budget"
+                            type="number"
+                            min="100"
+                            value="1800"
+                            required>
+                    </label>
+
+                    <label>
+                        Travel Style
+
+                        <select id="style">
+
+                            <option>Balanced</option>
+                            <option>Budget</option>
+                            <option>Luxury</option>
+                            <option>Adventure</option>
+                            <option>Relaxing</option>
+                            <option>Family-friendly</option>
+
+                        </select>
+                    </label>
+
+                </div>
+
+                <label>
+                    What do you love doing?
+
+                    <div class="chips">
+
+                        <label>
+                            <input type="checkbox" value="Food" checked>
+                            🍜 Food
+                        </label>
+
+                        <label>
+                            <input type="checkbox" value="Culture" checked>
+                            🏛️ Culture
+                        </label>
+
+                        <label>
+                            <input type="checkbox" value="Nature">
+                            🌿 Nature
+                        </label>
+
+                        <label>
+                            <input type="checkbox" value="Shopping">
+                            🛍️ Shopping
+                        </label>
+
+                        <label>
+                            <input type="checkbox" value="Adventure">
+                            🧗 Adventure
+                        </label>
+
+                        <label>
+                            <input type="checkbox" value="Relaxation">
+                            🧘 Relax
+                        </label>
+
+                    </div>
+
+                </label>
+
+                <button class="primary submit" type="submit">
+                    ✨ Generate My Travel Plan →
+                </button>
+
+                <p class="fineprint">
+                    Demo version uses sample itinerary and cost estimates.
+                </p>
+
+            </form>
+
+            <!-- RESULTS -->
+
+            <div class="result-card" id="result">
+
+                <div class="empty">
+
+                    <div class="empty-icon">🧭</div>
+
+                    <h3>Your Adventure Starts Here</h3>
+
+                    <p>
+                        Complete the form and let your travel planner
+                        create your itinerary and estimated budget.
+                    </p>
+
+                    <div class="agent-mini">
+                        ✦ 11 Travel Agents Ready
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section id="features" class="section features">
+
+        <div class="eyebrow">YOUR TRAVEL CREW</div>
+
+        <h2>Every Detail. <em>Handled.</em></h2>
+
+        <div class="feature-grid">
+
+            <div>
+                <span>🗺️</span>
+                <h3>Destination Scout</h3>
+                <p>
+                    Discover attractions, local experiences
+                    and destinations matching your travel style.
+                </p>
+            </div>
+
+            <div>
+                <span>✈️</span>
+                <h3>Flight Finder</h3>
+                <p>
+                    Plan flights and estimate travel costs
+                    for your upcoming adventure.
+                </p>
+            </div>
+
+            <div>
+                <span>🏨</span>
+                <h3>Hotel Finder</h3>
+                <p>
+                    Find suitable accommodation according
+                    to your budget and preferences.
+                </p>
+            </div>
+
+            <div>
+                <span>🗓️</span>
+                <h3>Smart Itinerary</h3>
+                <p>
+                    Organize your days with activities,
+                    schedules and travel routes.
+                </p>
+            </div>
+
+            <div>
+                <span>💸</span>
+                <h3>Budget Guardian</h3>
+                <p>
+                    Manage your trip budget and understand
+                    estimated travel expenses.
+                </p>
+            </div>
+
+            <div>
+                <span>🤝</span>
+                <h3>Multi-Agent AI</h3>
+                <p>
+                    Specialist agents collaborate to prepare
+                    different parts of your travel plan.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <a class="brand" href="#">✦ WanderWise</a>
+
+        <p>Your next adventure, thoughtfully planned.</p>
+
+        <small>
+            Travel estimates are illustrative.
+            Verify visas, safety, weather and bookings with official providers.
+        </small>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Scroll to planner
+        function scrollToPlanner() {
+            document.getElementById("planner").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        // Select a destination quickly
+        function quickTrip(destination) {
+            document.getElementById("destination").value = destination;
+            scrollToPlanner();
+        }
+
+        // Trip form functionality
+        document.getElementById("tripForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const destination = document.getElementById("destination").value;
+            const origin = document.getElementById("origin").value;
+            const date = document.getElementById("date").value;
+            const duration = parseInt(document.getElementById("duration").value);
+            const travelers = parseInt(document.getElementById("travelers").value);
+            const budget = parseFloat(document.getElementById("budget").value);
+            const style = document.getElementById("style").value;
+
+            const interests = Array.from(
+                document.querySelectorAll(".chips input:checked")
+            ).map(input => input.value);
+
+            if (!destination || !budget || budget <= 0) {
+                alert("Please enter a destination and valid budget.");
+                return;
+            }
+
+            if (!date) {
+                alert("Please select your travel date.");
+                return;
+            }
+
+            const perDay = budget / duration;
+
+            const flightBudget = budget * 0.30;
+            const hotelBudget = budget * 0.35;
+            const foodBudget = budget * 0.20;
+            const activitiesBudget = budget * 0.15;
+
+            const activities = [
+                "Explore famous landmarks and local attractions",
+                "Discover local food and cultural experiences",
+                "Visit popular sightseeing locations",
+                "Enjoy shopping and explore local markets",
+                "Take photographs and enjoy scenic places",
+                "Experience local activities and relax",
+                "Explore hidden gems and enjoy your final day"
+            ];
+
+            let itinerary = "";
+
+            for (let i = 1; i <= duration; i++) {
+
+                const activity = activities[(i - 1) % activities.length];
+
+                itinerary += `
+                    <div class="day">
+                        <h4>Day ${i}</h4>
+                        <p>${activity}</p>
+                    </div>
+                `;
+            }
+
+            const result = document.getElementById("result");
+
+            result.innerHTML = `
+                <div class="itinerary">
+
+                    <h3>🌍 Your Travel Plan</h3>
+
+                    <p>
+                        <b>Destination:</b> ${destination}
+                    </p>
+
+                    <p>
+                        <b>Departure:</b> ${origin}
+                    </p>
+
+                    <p>
+                        <b>Travel Date:</b> ${date}
+                    </p>
+
+                    <p>
+                        <b>Travelers:</b> ${travelers}
+                    </p>
+
+                    <p>
+                        <b>Travel Style:</b> ${style}
+                    </p>
+
+                    <p>
+                        <b>Interests:</b> ${interests.join(", ") || "General sightseeing"}
+                    </p>
+
+                    <div class="budget-box">
+
+                        <p>Estimated Total Budget</p>
+
+                        <h2>$${budget.toLocaleString()}</h2>
+
+                        <p>
+                            $${perDay.toFixed(2)} per day
+                        </p>
+
+                    </div>
+
+                    <h3>💰 Budget Breakdown</h3>
+
+                    <div class="day">
+                        <h4>✈️ Flights</h4>
+                        <p>$${flightBudget.toFixed(2)}</p>
+                    </div>
+
+                    <div class="day">
+                        <h4>🏨 Accommodation</h4>
+                        <p>$${hotelBudget.toFixed(2)}</p>
+                    </div>
+
+                    <div class="day">
+                        <h4>🍜 Food</h4>
+                        <p>$${foodBudget.toFixed(2)}</p>
+                    </div>
+
+                    <div class="day">
+                        <h4>🎟️ Activities</h4>
+                        <p>$${activitiesBudget.toFixed(2)}</p>
+                    </div>
+
+                    <h3>🗓️ Daily Itinerary</h3>
+
+                    ${itinerary}
+
+                    <div class="agent-mini">
+                        ✨ Your demo travel plan is ready!
+                    </div>
+
+                    <p class="fineprint">
+                        These are sample estimates, not live flight or hotel prices.
+                    </p>
+
+                </div>
+            `;
+
+            result.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
